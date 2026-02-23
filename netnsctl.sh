@@ -59,19 +59,27 @@ add_rules() {
   local peer_ip4="${6}"
   local peer_ip6="${7}"
 
+  local host_mac=$(cat /sys/class/net/$host_if/address)
+  local peer_mac=$(ip netns exec "$ns" cat /sys/class/net/$peer_if/address)
+
   # Add host rules
   ip addr add "${host_ip4}" dev "$host_if"
   ip addr add "${host_ip6}" dev "$host_if" scope global
-  ip link set "$host_if" up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip link set "$host_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+
+  ip neigh add "${peer_ip4}" lladdr $peer_mac dev "$host_if" nud permanent
+  ip -6 neigh add "${peer_ip6}" lladdr $peer_mac dev "$host_if" nud permanent
 
   # Add ns rules
   ip netns exec "$ns" ip addr add "${peer_ip4}" dev "$peer_if"
   ip netns exec "$ns" ip addr add "${peer_ip6}" dev "$peer_if" scope global
   ip netns exec "$ns" ip link set lo up
-  ip netns exec "$ns" ip link set "$peer_if" up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip netns exec "$ns" ip link set "$peer_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+
+  ip netns exec "$ns" ip neigh add "${host_ip4}" lladdr $host_mac dev "$peer_if" nud permanent
+  ip netns exec "$ns" ip -6 neigh add "${host_ip6}" lladdr $host_mac dev "$peer_if" nud permanent
 
   ip netns exec "$ns" ip route add default via "${host_ip4%/*}" dev "$peer_if"
-
   ip netns exec "$ns" ip -6 route add default via "${host_ip6%/*}" dev "$peer_if"
 }
 
