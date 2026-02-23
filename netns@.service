@@ -9,7 +9,7 @@ RemainAfterExit=yes
 
 EnvironmentFile=-/etc/netns/%i.conf
 
-ExecStart=/usr/local/bin/netnsctl add %i
+ExecStart=/usr/local/bin/netnsctl add %i ${HOST_IF} ${HOST_IP4} ${HOST_IP6} ${PEER_IF} ${PEER_IP4} ${PEER_IP6}
 ExecStop=/usr/local/bin/netnsctl remove %i
 
 Restart=on-failure
