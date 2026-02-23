@@ -1,0 +1,26 @@
+[Unit]
+Description=netns %i
+After=network.target
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+EnvironmentFile=-/etc/netns/%i.conf
+
+ExecStart=/usr/local/bin/netnsctl add %i
+ExecStop=/usr/local/bin/netnsctl remove %i
+
+Restart=on-failure
+RestartSec=10s
+
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,4 +1,5 @@
 #!/bin/bash
+#$LIB_DIR
 
 set -euo pipefail
 
@@ -7,6 +8,7 @@ source "/usr/local/lib/awesome-linux/network.sh"
 source "/usr/local/lib/awesome-linux/validation.sh"
 source "/usr/local/lib/awesome-linux/env.sh"
 source "/usr/local/lib/awesome-linux/time.sh"
+source "$LIB_DIR/common.sh"
 
 # Root check
 if [ "$(id -u)" -ne 0 ]; then
@@ -52,20 +54,6 @@ SCHEDULER_DELAY_MS="${SCHEDULER_DELAY_MS:-800}"
 SCHEDULER_TICK_MS="${SCHEDULER_TICK_MS:-200}"
 
 declare -A link_reload_timeouts=()
-
-validate_ns() {
-  local ns="${1}"
-
-  if [ -z "$ns" ]; then
-    err "ns required."
-    return 1
-  fi
-
-  if [[ ! "$ns" =~ ^[a-zA-Z0-9_-]+$ ]] || [ "${#ns}" -gt 15 ]; then
-    err "Invalid namespace name (use alphanumeric, -, _ only, max 15 chars)"
-    return 1
-  fi
-}
 
 is_own_interface() {
   local ifname="$1"
