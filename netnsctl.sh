@@ -90,10 +90,10 @@ add() {
     return 1
   fi
 
-  if [ "${#host_if}" -gt 15 ] || [ "${#ns_if}" -gt 15 ]; then
+  if [ "${#host_if}" -gt 15 ] || [ "${#peer_if}" -gt 15 ]; then
     err "Interface names exceed 15 chars:"
     err "  host if: $host_if"
-    err "  ns   if: $ns_if"
+    err "  ns   if: $peer_if"
     err "Choose a shorter names"
     return 1
   fi
