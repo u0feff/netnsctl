@@ -262,7 +262,7 @@ add_rules() {
   # Add host rules
   ip addr add "${host_ip4}/${subnet_ip4#*/}" dev "$host_if"
   ip addr add "${host_ip6}/${subnet_ip6#*/}" dev "$host_if" scope global
-  ip link set "$host_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip link set "$host_if" up # This is required, othervise 'Device for nexthop is not up' error appears
 
   if is_interface_up "$wan_if"; then
     [ -n "$wan_gateway_ip4" ] && ip route add default via "$wan_gateway_ip4" dev "$wan_if" onlink table "$table_id"
@@ -287,7 +287,7 @@ add_rules() {
   ip netns exec "$ns" ip addr add "${ns_ip4}/${subnet_ip4#*/}" dev "$ns_if"
   ip netns exec "$ns" ip addr add "${ns_ip6}/${subnet_ip6#*/}" dev "$ns_if" scope global
   ip netns exec "$ns" ip link set lo up
-  ip netns exec "$ns" ip link set "$ns_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip netns exec "$ns" ip link set "$ns_if" up # This is required, othervise 'Device for nexthop is not up' error appears
 
   ip netns exec "$ns" ip route add default via "$host_ip4" dev "$ns_if"
 

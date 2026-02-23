@@ -62,13 +62,13 @@ add_rules() {
   # Add host rules
   ip addr add "${host_ip4}" dev "$host_if"
   ip addr add "${host_ip6}" dev "$host_if" scope global
-  ip link set "$host_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip link set "$host_if" up # This is required, othervise 'Device for nexthop is not up' error appears
 
   # Add ns rules
   ip netns exec "$ns" ip addr add "${peer_ip4}" dev "$peer_if"
   ip netns exec "$ns" ip addr add "${peer_ip6}" dev "$peer_if" scope global
   ip netns exec "$ns" ip link set lo up
-  ip netns exec "$ns" ip link set "$peer_if" arp off up # This is required, othervise 'Device for nexthop is not up' error appears
+  ip netns exec "$ns" ip link set "$peer_if" up # This is required, othervise 'Device for nexthop is not up' error appears
 
   ip netns exec "$ns" ip route add default via "${host_ip4%/*}" dev "$peer_if"
 
