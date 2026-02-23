@@ -70,9 +70,9 @@ add_rules() {
   ip netns exec "$ns" ip link set lo up
   ip netns exec "$ns" ip link set "$peer_if" up # This is required, othervise 'Device for nexthop is not up' error appears
 
-  ip netns exec "$ns" ip route add default via "${host_ip4}" dev "$peer_if"
+  ip netns exec "$ns" ip route add default via "${host_ip4%/*}" dev "$peer_if"
 
-  ip netns exec "$ns" ip -6 route add default via "${host_ip6}" dev "$peer_if"
+  ip netns exec "$ns" ip -6 route add default via "${host_ip6%/*}" dev "$peer_if"
 }
 
 add() {
