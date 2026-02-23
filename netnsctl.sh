@@ -85,6 +85,12 @@ add() {
 
   validate_ns "$ns"
 
+  validate_subnet_ipv4 "$host_ip4"
+  # TODO: validate_subnet_ipv6 "$host_ip6"
+
+  validate_subnet_ipv4 "$peer_ip4"
+  # TODO: validate_subnet_ipv6 "$peer_ip6"
+
   if ip netns list | awk '{print $1}' | grep -qx "$ns"; then
     err "ns already used"
     return 1
