@@ -1,0 +1,45 @@
+[Unit]
+Description=netns-auto %i
+After=network.target
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+EnvironmentFile=-/etc/netns-auto/%i.conf
+
+# Defaults
+Environment="WAN_GW=auto"
+Environment="WAN_GW_IP6=auto"
+
+ExecStart=/bin/bash -c "\
+    ARGS='${SUBNET} ${SUBNET_IP6} ${WAN_IF} ${WAN_GW} ${WAN_GW_IP6}'; \
+    if /usr/local/bin/netns-autoctl exists %i; then \
+        /usr/local/bin/netns-autoctl update %i $ARGS; \
+    else \
+        /usr/local/bin/netns-autoctl add %i $ARGS; \
+    fi"
+ExecStart=/usr/local/bin/netns-autoctl up %i
+
+ExecStop=/usr/local/bin/netns-autoctl down %i
+ExecStop=/usr/local/bin/netns-autoctl remove %i
+
+ExecReload=/bin/bash -c "\
+    ARGS='${SUBNET} ${SUBNET_IP6} ${WAN_IF} ${WAN_GW} ${WAN_GW_IP6}'; \
+    if /usr/local/bin/netns-autoctl exists %i; then \
+        /usr/local/bin/netns-autoctl update %i $ARGS; \
+    fi"
+
+Restart=on-failure
+RestartSec=10s
+
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target
