@@ -4,6 +4,7 @@
 set -euo pipefail
 
 source "/usr/local/lib/awesome-linux/logging.sh"
+source "/usr/local/lib/awesome-linux/validation.sh"
 source "$LIB_DIR/common.sh"
 
 # Root check
