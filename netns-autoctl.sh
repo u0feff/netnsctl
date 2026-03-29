@@ -63,8 +63,24 @@ is_own_interface() {
 
 is_interface_up() {
   local iface="$1"
+  local state_file="/sys/class/net/$iface/operstate"
 
-  ip link show "$iface" 2>/dev/null | grep -q 'state UP'
+  if [[ ! -e "$state_file" ]]; then
+    return 1
+  fi
+
+  local state=$(cat "$state_file")
+
+  if [[ "$state" == "up" ]]; then
+    return 0
+  fi
+
+  if [[ "$state" == "unknown" ]]; then
+    ip link show "$iface" 2>/dev/null | grep -qs "[<,]UP[,>]"
+    return $?
+  fi
+
+  return 1
 }
 
 resolve_subnet_ipv4() {
