@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source "/usr/local/lib/awesome-linux/logging.sh"
+source "/usr/local/lib/pink-linux/logging.sh"
 
 validate_ns() {
   local ns="${1}"

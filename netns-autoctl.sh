@@ -3,11 +3,11 @@
 
 set -euo pipefail
 
-source "/usr/local/lib/awesome-linux/logging.sh"
-source "/usr/local/lib/awesome-linux/network.sh"
-source "/usr/local/lib/awesome-linux/validation.sh"
-source "/usr/local/lib/awesome-linux/env.sh"
-source "/usr/local/lib/awesome-linux/time.sh"
+source "/usr/local/lib/pink-linux/logging.sh"
+source "/usr/local/lib/pink-linux/network.sh"
+source "/usr/local/lib/pink-linux/validation.sh"
+source "/usr/local/lib/pink-linux/env.sh"
+source "/usr/local/lib/pink-linux/time.sh"
 source "$LIB_DIR/common.sh"
 
 # Root check
