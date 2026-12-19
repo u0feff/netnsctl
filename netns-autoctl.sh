@@ -572,7 +572,7 @@ update() {
     "${SUBNET_IP6:-}" \
     "$WAN_IF" \
     "${WAN_GATEWAY:-}" \
-    "${WAN_SUBNETL:-}" \
+    "${WAN_SUBNET:-}" \
     "${WAN_GATEWAY_IP6:-}" \
     "${WAN_SUBNET_IP6:-}" \
     "$HOST_IF" \

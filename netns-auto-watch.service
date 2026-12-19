@@ -12,7 +12,6 @@ RestartSec=2s
 NoNewPrivileges=yes
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
 CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_ADMIN
-AmbientCapabilities=CAP_NET_ADMIN
 LockPersonality=yes
 MemoryDenyWriteExecute=yes
 
