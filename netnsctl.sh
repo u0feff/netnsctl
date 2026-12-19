@@ -7,13 +7,6 @@ source "/usr/local/lib/pink-linux/logging.sh"
 source "/usr/local/lib/pink-linux/validation.sh"
 source "$LIB_DIR/common.sh"
 
-# Root check
-if [ "$(id -u)" -ne 0 ]; then
-  err "This script must be run as root"
-  echo "Try: sudo $0 $*"
-  exit 1
-fi
-
 usage() {
   cat <<EOF
 Usage:
